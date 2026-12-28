@@ -1,129 +1,263 @@
 <p align="center">
-  <img src="assets/icon.png" alt="Colorize Plus" width="256">
+  <img src="assets/icon.png" alt="Colorize Plus" width="128">
 </p>
 
-# Colorize Plus
+<h1 align="center">Colorize Plus</h1>
 
-**Author:** Noums
+<p align="center">
+  <strong>Visualisez les couleurs directement dans votre code, du Web à Kotlin Compose, en passant par Lua et FiveM.</strong>
+</p>
 
-Colorize Plus previews colors directly in VS Code across web files, Kotlin Compose and Lua. The project began with FiveM support and will continue to expand to more languages and color formats.
+<p align="center">
+  <a href="https://github.com/Noums75/vscode-colorize-plus/releases/latest"><img alt="Dernière version" src="https://img.shields.io/github/v/release/Noums75/vscode-colorize-plus"></a>
+  <a href="https://github.com/Noums75/vscode-colorize-plus/actions/workflows/build-and-release.yml"><img alt="Tests et VSIX" src="https://github.com/Noums75/vscode-colorize-plus/actions/workflows/build-and-release.yml/badge.svg"></a>
+  <img alt="VS Code 1.85+" src="https://img.shields.io/badge/VS%20Code-1.85%2B-007ACC">
+  <a href="https://github.com/Noums75/vscode-colorize-plus/blob/main/LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-green"></a>
+</p>
 
-## Supported color formats
+<p align="center">
+  <a href="https://github.com/Noums75/vscode-colorize-plus/releases/latest"><strong>Télécharger la dernière version</strong></a> ·
+  <a href="https://github.com/Noums75/vscode-colorize-plus/blob/main/CHANGELOG.md">Changelog</a> ·
+  <a href="https://github.com/Noums75/vscode-colorize-plus/tree/main/src">Code source</a> ·
+  <a href="#english-quick-start">English quick start</a>
+</p>
 
-### Web development
+Colorize Plus affiche un aperçu des couleurs dans l’éditeur de VS Code, sans ouvrir de sélecteur externe. Initialement pensé pour Lua et FiveM, le projet couvre désormais les formats modernes du Web et Jetpack Compose, tout en restant compatible avec les réglages historiques de Colorize.
 
-- Named CSS colors, hexadecimal colors with `#` or `0x`, RGB/RGBA, HSL/HSLA, ARGB, OKLAB and OKLCH.
-- Color values in JavaScript, TypeScript, HTML, Vue and Svelte files.
-- CSS, Sass, Less and Stylus variable references. Optional workspace-wide discovery lets references inherit colors from declarations in other files.
+**Auteur :** [Noums](https://github.com/Noums75) · **Identifiant :** `Noums.vscode-colorize`
 
-Hex-looking IDs such as `#add` are ignored inside selector strings passed to DOM query methods, helpers such as `all`, `$` and `$$`, and jQuery selector contexts. The same value still displays as a color in CSS declarations and JavaScript style assignments such as `element.style.color = '#add'`.
+## Sommaire
 
-### Kotlin Compose
+- [Fonctionnalités](#fonctionnalités)
+- [Installer ou mettre à jour](#installer-ou-mettre-à-jour)
+- [Démarrage rapide](#démarrage-rapide)
+- [Configuration](#configuration)
+- [Commandes](#commandes)
+- [Sécurité et limites](#sécurité-et-limites)
+- [Développement](#développement)
+- [Support et licence](#support-et-licence)
+- [English quick start](#english-quick-start)
 
-Compose colors are enabled by default in `.kt` and `.kts` files. `Color(0xFF203F32)` displays `#203F32` with the opacity specified by the leading byte. `HEXA` or `ARGB` enables these literals, and `BROWSERS_COLORS` or `NAMES` enables named constants such as `Color.White`.
+## Fonctionnalités
 
-### Lua and FiveM
+| Fonctionnalité | Description |
+| --- | --- |
+| Développement Web | Couleurs nommées CSS, HEX (`#`, `0x`), RGB/RGBA, HSL/HSLA, ARGB, OKLAB et OKLCH. |
+| Langages Web | CSS, Sass, SCSS, Less, Stylus, JavaScript, TypeScript, JSX, TSX, HTML, Vue, Svelte, XML et SVG, ainsi que PostCSS. |
+| Variables | Références aux variables CSS, Sass, Less et Stylus ; recherche dans l’espace de travail en option. |
+| Kotlin Compose | Littéraux ARGB et constantes nommées dans les fichiers `.kt` et `.kts`. |
+| Lua | Entiers hexadécimaux, tables RGB/RGBA positionnelles ou nommées et palettes. |
+| FiveM | Codes de formatage de texte et du HUD dans les chaînes Lua. |
+| Aperçu personnalisable | Fond, soulignement, contour, point ou carré ; repères dans la barre de défilement. |
+| Travail à distance | Décorations dans les documents ouverts via Remote SSH, WSL ou des conteneurs. |
 
-- Lua hexadecimal integers such as `0xFF8800`.
-- Color-assigned Lua tables such as `color = { 255, 136, 0, 200 }`.
-- Named RGB/RGBA channels, including `color = { r = 0, g = 170, b = 255, a = 150 }`. Channel order, multiline tables, trailing separators and bracket keys such as `["r"]` are supported. Alpha accepts 0–1 or byte values above 1 up to 255.
-- Keyed RGB/RGBA palette entries inside color tables, for example `CategoryColors = { Staff = { 125, 0, 125 }, ["Météo"] = { 56, 189, 248 } }`.
-- FiveM caret formatting codes (`^1` … `^9`).
-- FiveM HUD formatting codes such as `~r~`, `~g~`, `~b~`, `~y~` and `~w~`.
+## Installer ou mettre à jour
 
-Lua table matching recognizes direct color-like assignments and keyed RGB/RGBA entries nested inside tables whose name contains `color`, `colour` or `palette`. Ordinary coordinate tables such as `coords = { 255, 64, 0 }` remain ignored.
+**Prérequis :** VS Code 1.85 ou plus récent, sous Windows, macOS ou Linux.
 
-In Lua files, `#` is treated as the length operator outside strings and comments. Expressions such as `#definition.Sections`, `#def` and `#dead` are never highlighted as colors; quoted hexadecimal colors still work.
+### Installation manuelle (VSIX)
 
-FiveM codes in Lua are recognized only inside quoted or long-bracket strings. Expressions such as `(p.x - destination.X)^2` use Lua's power operator and are not decorated. FiveM codes in Lua comments are also ignored.
+1. Téléchargez `vscode-colorize-X.Y.Z.vsix` depuis la [dernière release GitHub](https://github.com/Noums75/vscode-colorize-plus/releases/latest).
+2. Dans VS Code, ouvrez **Extensions → … → Installer à partir d’un VSIX…**.
+3. Sélectionnez le fichier et rechargez VS Code si nécessaire.
 
-## Editor features
+> [!IMPORTANT]
+> Depuis la version 2.3.1, l’identifiant est `Noums.vscode-colorize` (auparavant `colorize-fivem.vscode-colorize`). VS Code considère cette version comme une nouvelle extension. Désactivez l’ancienne, installez le nouveau VSIX et vérifiez son fonctionnement avant de supprimer l’ancienne extension. Les réglages `colorize.*` sont conservés. Ne gardez pas les deux extensions actives en même temps.
 
-Colorize Plus supports the original Colorize settings for existing workspaces.
+### Installation rapide (terminal)
 
-- Choose a preview style from `background`, `underline`, `outline`, `dot` and `square-dot`.
-- Show color marks in the scrollbar with `colorize.ruler_decoration`.
-- Select files and folders with `colorize.include`, `colorize.exclude`, `colorize.files` and `colorize.files_extensions`.
-- Hide previews on the active line with `colorize.hide_current_line_decorations`. The status bar shows whether previews are active for the current file.
+Téléchargez [`install-colorize.cjs`](https://github.com/Noums75/vscode-colorize-plus/releases/latest/download/install-colorize.cjs) depuis la dernière release. Installez Node.js 22 ou plus récent et assurez-vous que la commande `code` est disponible dans le PATH (sur macOS : **Shell Command: Install 'code' command in PATH**).
 
-## Install and update in VS Code
+Depuis le dossier contenant le script :
 
-**Publisher change (2.3.1):** Colorize Plus is now published as `Noums.vscode-colorize`. VS Code treats this as a new extension, not an in-place update from `colorize-fivem.vscode-colorize`. Disable the old extension before installing the new VSIX, then remove the old extension once the new one works. If both are already installed, disable the old one to avoid duplicate decorations and update checks. Existing `colorize.*` settings retain their names.
+```sh
+node install-colorize.cjs
+```
 
-Download the `.vsix` from the [latest GitHub release](https://github.com/Noums75/colorize-plus/releases/latest). In VS Code, run **Extensions: Install from VSIX…** and select the file. Reload VS Code after installation. Versions before 2.1.5 may require this manual installation on recent VS Code versions to acquire the corrected updater.
+L’installateur autonome télécharge le dernier VSIX stable, le vérifie avec `SHA256SUMS`, l’installe via la commande `code` puis nettoie ses fichiers temporaires. Relancez-le pour une mise à jour manuelle. Aucun clone de dépôt ni paquet npm n’est nécessaire ; pour un autre éditeur ou profil, installez le VSIX manuellement.
 
-Colorize Plus checks stable GitHub releases **on every launch**, about three seconds after VS Code finishes starting. A check earlier the same day never suppresses the startup check. It then checks **every hour** by default while the window remains open. When a newer version exists, it downloads the VSIX, verifies its SHA-256 checksum and installs it. A notification lets you reload VS Code when convenient; the extension never reloads your editor automatically. Public releases need no Marketplace account or GitHub token.
+### Mises à jour automatiques
 
-Run **Colorize Plus: Check for updates** for an immediate check and installation with visible progress. Run **Colorize Plus: Show update log** to see checks, installed versions, errors and scheduled retries. The log does not include credentials.
+Les mises à jour GitHub sont activées par défaut. Colorize Plus recherche la dernière version stable environ trois secondes après chaque démarrage, puis toutes les heures. Si une version plus récente est disponible, il télécharge le VSIX, vérifie sa somme SHA-256 et l’installe. Une notification propose de recharger VS Code au moment de votre choix ; aucun rechargement n’est imposé.
 
-These **User** settings control checking and installation independently and apply immediately:
+- **Vérifier maintenant :** exécutez `Colorize Plus: Check for updates` dans la palette de commandes. La progression et les erreurs sont affichées.
+- **Être averti sans installer :** désactivez `colorize.updates.autoUpdate`. Les vérifications continuent et une action **Install update** est proposée une fois par version. La commande manuelle peut toujours installer une mise à jour.
+- **Modifier la fréquence :** réglez `colorize.updates.checkIntervalHours` sur 0, 1, 3, 6, 12 ou 24 heures ; 0 désactive les vérifications périodiques.
+- **Désactiver toutes les vérifications automatiques :** mettez `colorize.updates.checkOnStartup` à `false` et l’intervalle à 0. La vérification manuelle reste disponible.
+- **Diagnostiquer :** exécutez `Colorize Plus: Show update log` pour consulter les versions, erreurs et tentatives planifiées, sans exposer de secrets.
 
-```json
+Les versions antérieures à 2.1.5 peuvent nécessiter une installation manuelle du VSIX sur les versions récentes de VS Code. Sur les dépôts privés, le service de mise à jour prend en charge les sessions GitHub de VS Code (voir [Sécurité et limites](#sécurité-et-limites)).
+
+## Démarrage rapide
+
+1. Ouvrez un fichier pris en charge (par exemple `.css`, `.tsx`, `.kt` ou `.lua`).
+2. Saisissez une couleur : l’aperçu apparaît automatiquement dans l’éditeur.
+3. Personnalisez le rendu avec `colorize.decoration_type` dans les paramètres de VS Code.
+4. Si nécessaire, cliquez sur **Colorize Plus** dans la barre d’état ou exécutez **Colorize Plus: Reload decorations**. Les modifications du document et des paramètres sont prises en compte automatiquement.
+
+### Exemples
+
+**Web**
+
+```css
+:root {
+  --primary: #00aaff;
+  --accent: oklch(70% 0.15 250);
+}
+
+.button {
+  color: var(--primary);
+  background: rgba(255, 136, 0, 0.8);
+}
+```
+
+**Kotlin / Jetpack Compose**
+
+```kotlin
+val primary = Color(0xFF203F32)
+val accent = Color(0x8000AAFF)
+val text = Color.White
+```
+
+Le premier octet définit l’opacité des littéraux Compose. `HEXA` ou `ARGB` active ces littéraux, et `BROWSERS_COLORS` ou `NAMES` les constantes nommées.
+
+**Lua / FiveM**
+
+```lua
+local color = { 255, 136, 0, 200 }
+local accent = { r = 0, g = 170, b = 255, a = 150 }
+
+local CategoryColors = {
+    Staff = { 125, 0, 125 },
+    ["Météo"] = { 56, 189, 248 }
+}
+
+local chatMessage = "^2Connected ^7!"
+local hudMessage = "~r~Warning~w~"
+```
+
+Les tables nommées acceptent les canaux dans n’importe quel ordre, sur plusieurs lignes, avec séparateurs finaux et clés entre crochets (`["r"]`). L’alpha accepte une valeur de 0 à 1 ou une valeur en octet supérieure à 1 jusqu’à 255. Les palettes sont reconnues lorsqu’elles sont imbriquées dans une table dont le nom contient `color`, `colour` ou `palette`.
+
+## Configuration
+
+Ouvrez **Paramètres** (`Ctrl+,` / `⌘,`) et recherchez `colorize`, ou personnalisez votre fichier `settings.json`.
+
+### Aperçu et détection
+
+| Paramètre | Valeur par défaut | Rôle |
+| --- | --- | --- |
+| `colorize.decoration_type` | `background` | Style : `background`, `underline`, `outline`, `dot`, `square-dot`. |
+| `colorize.ruler_decoration` | `true` | Affiche les couleurs dans la barre de défilement. |
+| `colorize.hide_current_line_decorations` | `false` | Masque les aperçus sur les lignes de sélection actives. |
+| `colorize.languages` | CSS, Sass, SCSS, Less, PostCSS, SSS, Stylus, XML, SVG, Lua, Kotlin | Identifiants des langages pris en charge. |
+| `colorize.include` | Globs CSS, SCSS, Sass, Less, Stylus | Fichiers et dossiers à inclure. |
+| `colorize.exclude` | Dossiers Git, dépendances, build, tests… | Globs à exclure de la détection et des recherches. |
+| `colorize.files` | Globs JS, JSX, TS, TSX, HTML, Vue, Svelte, Lua | Globs supplémentaires compatibles avec Colorize. |
+| `colorize.files_extensions` | Extensions Web, Lua et Kotlin | Extensions supplémentaires prises en charge. |
+| `colorize.colorized_colors` | `BROWSERS_COLORS`, `HEXA`, `RGB`, `HSL`, `OKLAB`, `OKLCH`, `LUA`, `FIVEM` | Formats à afficher ; `ARGB` et `NAMES` sont également disponibles. |
+| `colorize.colorized_variables` | `CSS`, `SASS`, `LESS` | Familles de variables ; `STYLUS` peut aussi être activé. |
+| `colorize.enable_search_variables` | `false` | Recherche les déclarations de couleurs dans les autres fichiers. |
+| `colorize.lua.enableTables` | `true` | Détecte les tables RGB/RGBA Lua. |
+| `colorize.lua.enableFiveM` | `true` | Détecte les codes FiveM dans les chaînes Lua. |
+
+### Mises à jour (paramètres utilisateur)
+
+| Paramètre | Valeur par défaut | Rôle |
+| --- | --- | --- |
+| `colorize.updates.checkOnStartup` | `true` | Vérifie à chaque démarrage. |
+| `colorize.updates.checkIntervalHours` | `1` | Intervalle entre vérifications (0 pour désactiver). |
+| `colorize.updates.autoUpdate` | `true` | Installe automatiquement les versions vérifiées. |
+
+### Exemple de configuration
+
+```jsonc
 {
+  "colorize.decoration_type": "square-dot",
+  "colorize.ruler_decoration": true,
+  "colorize.hide_current_line_decorations": false,
+  "colorize.colorized_variables": ["CSS", "SASS", "LESS", "STYLUS"],
+  "colorize.enable_search_variables": false,
+  "colorize.lua.enableTables": true,
+  "colorize.lua.enableFiveM": true,
   "colorize.updates.checkOnStartup": true,
   "colorize.updates.checkIntervalHours": 1,
   "colorize.updates.autoUpdate": true
 }
 ```
 
-- Set `colorize.updates.autoUpdate` to `false` to keep checks enabled and receive an **Install update** action instead of automatic installation. Each available version is announced once. The manual check command can still install it.
-- Change `colorize.updates.checkIntervalHours` to 3, 6, 12 or 24 for less frequent checks, or 0 to turn off periodic checks.
-- Set `colorize.updates.checkOnStartup` to `false` and the interval to 0 to disable all automatic checks. Manual checks remain available.
+Les couleurs hexadécimales Web utilisent RGBA par défaut. Pour interpréter une valeur comme `#80FF8800` en ARGB, ajoutez `ARGB` **avant** `HEXA` dans `colorize.colorized_colors`. La recherche de variables dans l’espace de travail est désactivée par défaut pour éviter un scan au démarrage.
 
-**Private repositories:** use an account that can read `Noums75/colorize-plus`; VS Code requests the `repo` scope required for private releases. Existing GitHub sessions are reused silently. If access is missing, an occasional **Sign in** notification lets you authorize it; background checks never open interactive sign-in themselves. You can also run **Colorize Plus: Check for updates** to sign in or renew an expired session. Tokens stay with VS Code's authentication provider and are sent only to `api.github.com`, never saved in Colorize settings or logs. You also need repository access in your browser for the initial download.
+## Commandes
 
-Offline checks and failed downloads or installations leave your installed version working. Automatic failures retry after 1, 5 and 15 minutes, then hourly until recovery. GitHub rate-limit delays take precedence, including after a restart; a manual command cannot bypass a server-imposed wait. Manual checks report failures and offer the log. Requests are cancelled when the extension stops, and concurrent windows use separate temporary download directories. Access to `api.github.com`, `github.com` and GitHub's release download hosts is required; a restrictive corporate proxy may require using the manual VSIX download instead.
+Ouvrez la palette de commandes (`Ctrl+Shift+P` / `⌘⇧P`).
 
-### Quick terminal installer (Windows, macOS, Linux)
+| Commande | Identifiant | Action |
+| --- | --- | --- |
+| **Colorize Plus: Reload decorations** | `colorize.reload` | Actualiser les aperçus. |
+| **Colorize Plus: Check for updates** | `colorize.checkForUpdates` | Vérifier et installer une nouvelle version. |
+| **Colorize Plus: Show update log** | `colorize.showUpdateLog` | Consulter le journal des mises à jour. |
 
-Install Node.js 22+ and make the `code` command available on PATH (on macOS: **Shell Command: Install 'code' command in PATH**). Download `install-colorize.cjs` from the latest release and run:
+## Sécurité et limites
 
-```sh
-node install-colorize.cjs
-```
+### Détection intelligente
 
-The standalone installer downloads the latest stable VSIX, verifies `SHA256SUMS`, installs it using `code --install-extension --force`, and removes its temporary files. Run the same command later for a manual update. It needs no npm packages or repository clone. It targets VS Code Stable in your current command-line environment; for another editor or profile, install the VSIX there manually.
+- Les valeurs ressemblant à des IDs, par exemple `#add`, ne sont pas colorées dans les sélecteurs DOM, les helpers `all`, `$`, `$$` ou les sélecteurs jQuery. Une vraie couleur CSS ou une affectation comme `element.style.color = '#add'` reste reconnue.
+- En Lua, `#` est l’opérateur de longueur hors chaînes et commentaires. Les expressions `#definition.Sections`, `#def` et `#dead` ne sont pas colorées ; les couleurs hexadécimales entre guillemets le sont.
+- Les tables ordinaires, telles que `coords = { 255, 64, 0 }`, ne sont pas interprétées comme des couleurs.
+- Les codes FiveM (`^1` à `^9`, `~r~`, `~g~`, `~b~`, `~y~`, `~w~`) ne sont reconnus dans Lua que dans les chaînes entre guillemets ou entre crochets longs. Les commentaires et les expressions comme `(p.x - destination.X)^2` sont ignorés.
 
-For a private repository, also install [GitHub CLI](https://cli.github.com/) and run `gh auth login` with an account that can read the repository before running the installer. The installer delegates authenticated API requests to `gh` without extracting its token.
+### Confidentialité et fiabilité des mises à jour
 
-## Settings
+- Les releases publiques ne nécessitent ni compte Marketplace ni jeton GitHub. Si le dépôt est privé, connectez-vous dans VS Code avec un compte qui y a accès. Colorize Plus réutilise les sessions GitHub et peut demander la portée `repo` pour un dépôt privé.
+- Les tâches de fond n’ouvrent pas de fenêtre de connexion interactive : une notification **Sign in** ou la commande manuelle permet de se connecter ou de renouveler une session.
+- Les jetons restent gérés par VS Code et ne sont envoyés qu’à `api.github.com`, jamais écrits dans les réglages ou les journaux.
+- En cas d’échec, la version installée continue de fonctionner. Les vérifications automatiques réessaient après 1, 5 et 15 minutes, puis toutes les heures. Les limites de débit GitHub prévalent, même après redémarrage.
+- Les requêtes sont annulées à l’arrêt de l’extension et les fenêtres utilisent des dossiers de téléchargement temporaires distincts.
+- Un accès HTTPS à GitHub, à son API et à ses hôtes de téléchargement est nécessaire. En cas de proxy restrictif, installez le VSIX manuellement.
 
-```jsonc
-{
-  "colorize.languages": ["css", "sass", "scss", "less", "stylus", "lua", "kotlin"],
-  "colorize.include": ["**/*.css", "**/*.scss", "**/*.sass", "**/*.less", "**/*.styl"],
-  "colorize.exclude": ["**/node_modules", "**/dist", "**/tests"],
-  "colorize.files": ["**/*.js", "**/*.html", "**/*.lua"],
-  "colorize.colorized_colors": [
-    "BROWSERS_COLORS", "HEXA", "RGB", "HSL", "OKLAB", "OKLCH", "LUA", "FIVEM"
-  ],
-  "colorize.colorized_variables": ["CSS", "SASS", "LESS", "STYLUS"],
-  "colorize.enable_search_variables": false,
-  "colorize.decoration_type": "background",
-  "colorize.ruler_decoration": true,
-  "colorize.hide_current_line_decorations": false,
-  "colorize.lua.enableTables": true,
-  "colorize.lua.enableFiveM": true
-}
-```
+L’installateur terminal prend également en charge les dépôts privés via [GitHub CLI](https://cli.github.com/) : exécutez `gh auth login` avec un compte autorisé avant de lancer le script. Celui-ci n’extrait pas le jeton de GitHub CLI.
 
-Hexadecimal web colors use RGBA by default. To read values such as `#80FF8800` as ARGB, enable `ARGB` and place it before `HEXA` in `colorize.colorized_colors`.
+## Développement
 
-Workspace variable discovery is intentionally disabled by default in Colorize Plus to avoid an unnecessary startup scan. Turn on `colorize.enable_search_variables` when you need references to declarations from other files.
-
-Run **Colorize Plus: Reload decorations** from the command palette (or click the Colorize Plus status-bar item) after changing files externally. Configuration and document edits refresh automatically.
-
-## Development
+Le code JavaScript se trouve dans [`src/`](src/). Node.js 22+ et npm sont nécessaires pour développer et produire le VSIX.
 
 ```sh
 npm ci
-npm test
 npm run check
+npm test
 npm run build
 ```
 
-Development and packaging require Node.js 22 or newer. GitHub Actions runs the tests and builds the VSIX on every push and pull request.
+Ouvrez le dépôt dans VS Code puis appuyez sur **F5** pour lancer l’hôte de développement. Les tests couvrent notamment les formats de couleurs, les sélecteurs, l’extension et le service de mise à jour.
 
-For a new stable release, update `version` in `package.json` and `package-lock.json`, then push to `main`. After tests and packaging pass, GitHub Actions creates `vX.Y.Z` with the VSIX, the standalone installer and `SHA256SUMS`. Minor and patch releases are supported, and existing releases are left unchanged. The workflow can also be run manually on `main` to retry a failed release.
+### Publier une version
 
-Press `F5` in VS Code to launch an Extension Development Host.
+Le [workflow GitHub Actions](.github/workflows/build-and-release.yml) teste les push et pull requests sur Linux, Windows et macOS. Le job Linux fabrique l’artefact `vscode-colorize-vsix`.
+
+1. Mettez à jour le [changelog](CHANGELOG.md) et lancez `npm version patch --no-git-tag-version` (ou `minor`, `major`) pour modifier le manifeste et le verrou npm.
+2. Validez les changements et poussez-les sur `main`.
+3. Après validation, GitHub Actions crée le tag `vX.Y.Z` et la release avec le VSIX, `install-colorize.cjs` et `SHA256SUMS`. Une version déjà publiée reste intacte.
+
+Le workflow peut aussi être relancé manuellement depuis **Actions → Build and release → Run workflow** sur `main`. Il ne publie rien sur le Marketplace.
+
+## Support et licence
+
+- **Signaler un problème ou proposer une amélioration :** [GitHub Issues](https://github.com/Noums75/vscode-colorize-plus/issues).
+- **Historique des versions :** [CHANGELOG.md](CHANGELOG.md) et [GitHub Releases](https://github.com/Noums75/vscode-colorize-plus/releases).
+
+Colorize Plus est distribué sous [licence MIT](LICENSE).
+
+Découvrez aussi [nSFTP](https://github.com/Noums75/vscode-nSFTP), une extension du même auteur pour éditer vos fichiers distants via SFTP dans VS Code.
+
+## English quick start
+
+Colorize Plus previews web colors, Kotlin Compose literals, Lua RGB/RGBA tables and FiveM formatting codes directly in your VS Code editor.
+
+1. Download the latest VSIX from [GitHub Releases](https://github.com/Noums75/vscode-colorize-plus/releases/latest) and select **Extensions → … → Install from VSIX…**.
+2. Open a supported file and type a color value. Previews appear automatically.
+3. Customize `colorize.decoration_type`, `colorize.colorized_colors` or `colorize.enable_search_variables` in Settings.
+4. Run **Colorize Plus: Reload decorations** to refresh decorations if needed.
+
+Stable GitHub updates are checked at every startup and hourly by default, verified with SHA-256 and installed automatically. Run **Colorize Plus: Check for updates** or **Show update log** from the Command Palette. Set `colorize.updates.autoUpdate` to `false` for notification-only checks; switch off startup checks and set the interval to 0 to disable all background checks.
+
+Since 2.3.1, the extension ID is `Noums.vscode-colorize`; disable the legacy extension before installing the new VSIX. VS Code 1.85+ is required. The optional standalone installer requires Node.js 22+ and the `code` command on PATH.
