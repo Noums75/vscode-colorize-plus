@@ -48,6 +48,8 @@ Colorize Plus supports the original Colorize settings for existing workspaces.
 
 ## Install and update in VS Code
 
+**Publisher change (2.3.1):** Colorize Plus is now published as `Noums.vscode-colorize`. VS Code treats this as a new extension, not an in-place update from `colorize-fivem.vscode-colorize`. Disable the old extension before installing the new VSIX, then remove the old extension once the new one works. If both are already installed, disable the old one to avoid duplicate decorations and update checks. Existing `colorize.*` settings retain their names.
+
 Download the `.vsix` from the [latest GitHub release](https://github.com/Noums75/colorize-plus/releases/latest). In VS Code, run **Extensions: Install from VSIX…** and select the file. Reload VS Code after installation. Versions before 2.1.5 may require this manual installation on recent VS Code versions to acquire the corrected updater.
 
 Colorize Plus checks stable GitHub releases **on every launch**, about three seconds after VS Code finishes starting. A check earlier the same day never suppresses the startup check. It then checks **every hour** by default while the window remains open. When a newer version exists, it downloads the VSIX, verifies its SHA-256 checksum and installs it. A notification lets you reload VS Code when convenient; the extension never reloads your editor automatically. Public releases need no Marketplace account or GitHub token.

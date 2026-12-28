@@ -2,9 +2,9 @@
   "name": "vscode-colorize",
   "displayName": "Colorize Plus",
   "description": "Preview colors directly in VS Code across web files, Kotlin Compose, Lua and FiveM.",
-  "version": "2.3.0",
+  "version": "2.3.1",
   "author": "Noums",
-  "publisher": "colorize-fivem",
+  "publisher": "Noums",
   "license": "MIT",
   "repository": {
     "type": "git",

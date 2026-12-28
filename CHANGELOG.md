@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.3.1
+
+- Change the publisher to Noums (new extension ID `Noums.vscode-colorize`). Existing installations must transition to the new VSIX; disable the legacy extension to avoid duplicates.
+
 ## 2.3.0
 
 - Preview Jetpack Compose ARGB literals and named colors such as `Color.White` in `.kt` and `.kts` files by default.
